@@ -1,5 +1,11 @@
 # OfficeBoy.ai
 
+![Animated particle-wave banner](https://capsule-render.vercel.app/api?type=venom&height=240&color=0:0b1020,50:4f7dff,100:ff3d9a&text=OfficeBoy.ai&fontSize=56&fontColor=ffffff&animation=twinkling&stroke=4f7dff)
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=2800&pause=700&color=8FAEFF&center=true&vCenter=true&width=720&lines=Your+AI-powered+office+workspace;Specialist+agents%2C+one+shared+workflow;Watch+the+standalone+dashboard+update+live" alt="Animated OfficeBoy.ai tagline" />
+</p>
+
 **An AI-powered office workspace for coordinating specialist agents, tracking project workflows, and producing structured deliverables.**
 
 OfficeBoy.ai brings project intake, an animated multi-agent workspace, and command-line automation together in one repository. The web interface presents a step-by-step workflow led by a Managing Director and supported by Developer, Designer, Reviewer, Writer, and Marketer roles. A Python implementation provides a CLI and optional Flask dashboard, while the TypeScript server exposes a Gemini-backed agent endpoint.
@@ -9,11 +15,10 @@ OfficeBoy.ai brings project intake, an animated multi-agent workspace, and comma
 ## Contents
 
 - [Features](#features)
+- [Motion and live activity](#motion-and-live-activity)
 - [Architecture](#architecture)
 - [Requirements](#requirements)
 - [Getting started](#getting-started)
-  - [Web workspace and TypeScript server](#web-workspace-and-typescript-server)
-  - [Python CLI and dashboard](#python-cli-and-dashboard)
 - [Configuration](#configuration)
 - [API endpoints](#api-endpoints)
 - [Project layout](#project-layout)
@@ -33,12 +38,18 @@ OfficeBoy.ai brings project intake, an animated multi-agent workspace, and comma
 - **Live multi-agent dashboard:** Watch agent activity update in real time using the standalone `integrated_innovations/` Flask dashboard and its Server-Sent Events stream.
 - **Optional dashboards and AI integrations:** Run the Python Flask dashboard or use the TypeScript server's Gemini-backed agent endpoint.
 
+## Motion and live activity
+
+The animated banner and rotating tagline above add motion to the README, with a colorful particle-wave style. These are decorative, externally hosted images; GitHub or another Markdown viewer may cache, block, or disable external animation. The README animation is separate from the application's workflow and does not indicate live agent execution.
+
+To watch actual workflow activity update live, run the standalone `integrated_innovations/` dashboard as described below. It streams workflow events via Server-Sent Events and updates without a page reload.
+
 ## Architecture
 
 The repository contains multiple related implementations:
 
 1. **React workspace (`src/`)** — a Vite-powered interactive workspace. Its agent workflow is currently driven by the client-side engine in `src/services/agentEngine.ts`.
-2. **TypeScript server (`server.ts`)** — serves the Vite app during development and static assets in production, and provides `/api/health` and `/api/agent/call` endpoints. The agent endpoint uses Google Gemini when `GEMINI_API_KEY` is configured and returns a simulated fallback response if it is not.
+2. **TypeScript server (`server.ts`)** — serves the Vite app during development and static assets in production, and provides `/api/health` and `/api/agent/call` endpoints. The agent endpoint uses Google Gemini when `GEMINI_API_KEY` is configured and returns a simulated fallback response otherwise.
 3. **Python package (`officeboy/`)** — provides the CLI, workflow orchestration, typed project models, and Flask dashboard.
 4. **Additional Python implementation (`integrated_innovations/`)** — a standalone multi-agent workflow and live dashboard with its own README and dependencies.
 
@@ -120,7 +131,7 @@ Then open `http://localhost:5000`. The dashboard command starts the web server; 
 
 #### Watch agent work live in the standalone dashboard
 
-To see the standalone `integrated_innovations/` agents work and have the dashboard update live, first follow that implementation's setup instructions in [`integrated_innovations/README.md`](integrated_innovations/README.md) and install its dependencies. Then start the dashboard and run a project in separate terminals:
+To see the standalone `integrated_innovations/` agents work and have the dashboard update live, first follow that implementation's setup instructions in [`integrated_innovations/README.md`](integrated_innovations/README.md), then start the dashboard and workflow in separate terminals:
 
 ```bash
 # Terminal 1: start the integrated innovations dashboard
@@ -131,7 +142,7 @@ python -m web.app
 python main.py "Design a real-time crypto portfolio tracker"
 ```
 
-Open `http://localhost:5000` to watch agent activity. The dashboard streams workflow events via Server-Sent Events and updates without a page reload. The standalone implementation also documents a combined `python main.py "..." --web` option; see its README for details. This live view applies to `integrated_innovations/` and is separate from the React workspace's client-side simulation and the root `officeboy/` dashboard.
+Open `http://localhost:5000` to watch agent activity. The dashboard streams workflow events via Server-Sent Events and updates without a page reload. The standalone implementation also documents a combined `python main.py "..." --web` option; see its README for details.
 
 The standalone `integrated_innovations/` implementation has separate setup and run instructions in [`integrated_innovations/README.md`](integrated_innovations/README.md).
 
