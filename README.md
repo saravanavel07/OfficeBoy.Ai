@@ -1,6 +1,7 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=270&color=0:06060a,35:4f7dff,70:7928ca,100:ff3d9a&text=OfficeBoy.ai&fontSize=58&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=Autonomous%20AI%20Office%20Workspace&descSize=18&descAlignY=58&descAlign=50" alt="OfficeBoy.ai banner"/>
-</p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/officeboy-3d-hero.svg">
+  <img src="assets/officeboy-3d-hero.svg" alt="Animated 3D isometric OfficeBoy.ai workspace" width="100%">
+</picture>
 
 <p align="center">
   <a href="https://github.com/saravanavel07/OfficeBoy.Ai">
@@ -34,6 +35,7 @@ OfficeBoy.ai combines a polished React simulation workspace with Python orchestr
 
 ## ✨ Features
 
+- 💠 **Animated 3D Workspace** — An isometric multi-agent office with live collaboration paths and delivery motion.
 - 🎮 **Interactive Workflow** — Start, pause, reset, step through, and speed up projects.
 - 🧑‍💼 **Specialist Team** — Coordinate a Managing Director with five specialist roles.
 - 📥 **Project Intake** — Review RFPs or create custom project briefs.
