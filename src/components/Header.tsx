@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
             title="Inspect OfficeBoy.ai Live Motion Silver Robot Logo Studio"
           >
             {/* Live Animated OfficeBoy Silver Robot Mascot */}
-            <div className="relative flex items-center justify-center p-1 rounded-2xl bg-gradient-to-b from-[#1e232b] to-[#0f1216] border border-[#333d4b] group-hover:border-[#e2e8f0]/80 shadow-[0_4px_16px_rgba(0,0,0,0.65)] transition-all duration-300 group-hover:scale-105">
+            <div className="brand-mascot-3d relative flex items-center justify-center p-1 rounded-2xl bg-gradient-to-b from-[#1e232b] to-[#0f1216] border border-[#333d4b] group-hover:border-[#e2e8f0]/80 shadow-[0_4px_16px_rgba(0,0,0,0.65)] transition-all duration-300">
               <OfficeBoyLogo
                 size="sm"
                 animated={true}

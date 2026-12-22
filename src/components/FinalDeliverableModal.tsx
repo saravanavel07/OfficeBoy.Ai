@@ -13,7 +13,7 @@ import {
   Sparkles,
   ExternalLink
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { launchCelebration } from '../utils/celebration';
 import { SharedMemory, ProjectBrief } from '../types';
 
 interface FinalDeliverableModalProps {
@@ -34,17 +34,7 @@ export const FinalDeliverableModal: React.FC<FinalDeliverableModalProps> = ({
 
   useEffect(() => {
     if (isOpen && memory.finalDeliverable) {
-      // Fire subtle celebratory confetti
-      try {
-        confetti({
-          particleCount: 50,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#ff3d9a', '#4f7dff', '#35e0a1', '#7928ca']
-        });
-      } catch (e) {
-        // Safe fallback
-      }
+      launchCelebration('completion');
     }
   }, [isOpen, memory.finalDeliverable]);
 

@@ -19,7 +19,7 @@ import { NewBriefModal } from './components/NewBriefModal';
 import { PythonProjectModal } from './components/PythonProjectModal';
 import { MarkIIStudioModal } from './components/MarkIIStudioModal';
 import { OfficeBoyStudioModal } from './components/OfficeBoyStudioModal';
-import confetti from 'canvas-confetti';
+import { launchCelebration } from './utils/celebration';
 
 export default function App() {
   const [rfpQueue, setRfpQueue] = useState<ThirdPartyRFP[]>(INITIAL_RFP_QUEUE);
@@ -56,17 +56,7 @@ export default function App() {
       const isFinished = nextState.currentStepIndex >= nextState.currentBrief.workflowSteps.length;
 
       if (isFinished && !prev.memory.finalDeliverable && nextState.memory.finalDeliverable) {
-        // Trigger celebratory confetti on finish
-        try {
-          confetti({
-            particleCount: 70,
-            spread: 80,
-            origin: { y: 0.6 },
-            colors: ['#ff3d9a', '#4f7dff', '#35e0a1', '#7928ca']
-          });
-        } catch (e) {
-          // ignore
-        }
+        launchCelebration('completion');
 
         // Also update RFP status to delivered
         setRfpQueue(prevQueue => 
@@ -158,16 +148,7 @@ export default function App() {
     setState(newState);
     setActiveView('workspace');
 
-    try {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ['#ff3d9a', '#4f7dff', '#35e0a1']
-      });
-    } catch (e) {
-      // ignore
-    }
+    launchCelebration('launch');
   };
 
   // Reject an RFP from third party
@@ -217,6 +198,7 @@ export default function App() {
     newState.isRunning = true;
     setState(newState);
     setActiveView('workspace');
+    launchCelebration('launch');
   };
 
   const pendingCount = rfpQueue.filter(r => r.status === 'pending').length;
