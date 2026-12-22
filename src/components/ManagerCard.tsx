@@ -65,7 +65,7 @@ export const ManagerCard: React.FC<ManagerCardProps> = ({
   };
 
   return (
-    <div className="w-full relative rounded-2xl bg-gradient-to-b from-[#1c1511] to-[#140e0b] border border-[#382b22] hover:border-[#d4beaa]/50 transition-all duration-300 p-5 sm:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-xl overflow-hidden group">
+    <div className="manager-depth-card depth-shine w-full relative rounded-2xl bg-gradient-to-b from-[#1c1511] to-[#140e0b] border border-[#382b22] hover:border-[#d4beaa]/50 transition-all duration-300 p-5 sm:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-xl overflow-hidden group">
       
       {/* Warm Ambient Pearl & Biscuit Glow Ribbon */}
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-gradient-to-r from-[#d4beaa]/15 via-[#c47c5d]/15 to-[#fcf8f2]/15 blur-3xl pointer-events-none" />
@@ -81,7 +81,7 @@ export const ManagerCard: React.FC<ManagerCardProps> = ({
             className="relative cursor-pointer group/avatar flex-shrink-0"
             title="Inspect Aegis (MD) Directives & Executive Mandate"
           >
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[2px] bg-gradient-to-tr from-[#d4beaa] via-[#a67b5b] to-[#fcf8f2] shadow-[0_4px_20px_rgba(212,190,170,0.3)] group-hover/avatar:shadow-[0_4px_28px_rgba(212,190,170,0.45)] transition-all">
+            <div className="agent-avatar-3d w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[2px] bg-gradient-to-tr from-[#d4beaa] via-[#a67b5b] to-[#fcf8f2] shadow-[0_4px_20px_rgba(212,190,170,0.3)] group-hover/avatar:shadow-[0_4px_28px_rgba(212,190,170,0.45)] transition-all">
               <img
                 src={profile.avatar}
                 alt={profile.name}
@@ -205,7 +205,7 @@ export const ManagerCard: React.FC<ManagerCardProps> = ({
             return (
               <div 
                 key={st.id}
-                className={`p-2.5 rounded-xl border transition-all text-xs font-serif ${
+                className={`stage-depth-chip p-2.5 rounded-xl border transition-all text-xs font-serif ${
                   isCurrentStage
                     ? 'bg-[#d4beaa]/20 border-[#d4beaa] text-[#fcf8f2] shadow-[0_0_12px_rgba(212,190,170,0.25)]'
                     : isCompletedStage

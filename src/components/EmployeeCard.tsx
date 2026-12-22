@@ -105,7 +105,7 @@ export const EmployeeCard: React.FC<EmployeeCardProps> = ({
 
   return (
     <div 
-      className={`relative flex flex-col justify-between rounded-2xl bg-[#1a1410]/95 p-4 sm:p-5 border transition-all duration-300 ${statusConfig.cardBorder} hover:border-[#d4beaa]/60 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)] group`}
+      className={`employee-depth-card depth-shine relative flex flex-col justify-between rounded-2xl bg-[#1a1410]/95 p-4 sm:p-5 border transition-all duration-300 ${statusConfig.cardBorder} hover:border-[#d4beaa]/60 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)] group`}
     >
       {/* Top Details & Avatar */}
       <div>
@@ -119,7 +119,7 @@ export const EmployeeCard: React.FC<EmployeeCardProps> = ({
               title="Inspect Specialist Mandates & Directives"
             >
               <div 
-                className="w-12 h-12 rounded-xl p-[1.5px] transition-all group-hover:scale-105 shadow-sm"
+                className="agent-avatar-3d w-12 h-12 rounded-xl p-[1.5px] shadow-sm"
                 style={{ background: `linear-gradient(135deg, ${profile.color}, #1a1410)` }}
               >
                 <img

@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+html {
+  background: #120e0b;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% -20%, rgba(212, 190, 170, 0.09), transparent 32rem),
+    linear-gradient(145deg, #120e0b 0%, #0d0a08 100%);
+  background-attachment: fixed;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgba(212, 190, 170, 0.8);
+  outline-offset: 3px;
+}
+
 @layer base {
   :root {
     --bg-primary: #120e0b;
@@ -127,6 +149,102 @@
   20% { opacity: 0.45; }
   75% { opacity: 0.2; }
   to { transform: translateX(140%); opacity: 0; }
+}
+
+@keyframes avatar-depth-float {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(-2deg); }
+  50% { transform: translateY(-3px) rotateX(2deg) rotateY(2deg); }
+}
+
+@keyframes depth-shimmer {
+  0%, 100% { opacity: 0.08; transform: translateX(-60%) rotate(18deg); }
+  50% { opacity: 0.28; transform: translateX(70%) rotate(18deg); }
+}
+
+header[role="banner"] {
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+}
+
+main {
+  perspective: 1800px;
+}
+
+.premium-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 190, 170, 0.32), transparent);
+}
+
+.manager-depth-card,
+.employee-depth-card {
+  transform-style: preserve-3d;
+  transform: perspective(1200px) translateZ(0);
+  transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 300ms ease, box-shadow 300ms ease;
+  will-change: transform;
+}
+
+.manager-depth-card:hover {
+  transform: perspective(1200px) translateY(-3px) rotateX(0.7deg) rotateY(-0.45deg) translateZ(8px);
+}
+
+.employee-depth-card:hover {
+  transform: perspective(1000px) translateY(-5px) rotateX(1.2deg) rotateY(-1deg) translateZ(10px);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48), 0 8px 18px rgba(212, 190, 170, 0.08);
+}
+
+.agent-avatar-3d {
+  transform-style: preserve-3d;
+  transform: perspective(600px) translateZ(10px);
+  transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 360ms ease;
+}
+
+.agent-avatar-3d:hover {
+  transform: perspective(600px) translateY(-2px) translateZ(18px) rotateX(4deg) rotateY(-5deg) scale(1.04);
+  box-shadow: 0 10px 24px rgba(212, 190, 170, 0.22);
+}
+
+.employee-depth-card:has(.animate-ping) .agent-avatar-3d {
+  animation: avatar-depth-float 3.2s ease-in-out infinite;
+}
+
+.depth-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.depth-shine::after {
+  content: "";
+  position: absolute;
+  z-index: 20;
+  top: -40%;
+  bottom: -40%;
+  left: -30%;
+  width: 22%;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(252, 248, 242, 0.22), transparent);
+  filter: blur(3px);
+  animation: depth-shimmer 7.5s ease-in-out infinite;
+}
+
+.brand-mascot-3d {
+  transform-style: preserve-3d;
+  transform: perspective(500px) translateZ(0);
+  transition: transform 400ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 400ms ease;
+}
+
+.brand-mascot-3d:hover {
+  transform: perspective(500px) translateY(-2px) translateZ(12px) rotateX(3deg) rotateY(-4deg);
+  box-shadow: 0 12px 28px rgba(226, 232, 240, 0.14);
+}
+
+.stage-depth-chip {
+  transform-style: preserve-3d;
+  transition: transform 280ms ease, background-color 280ms ease, border-color 280ms ease;
+}
+
+.stage-depth-chip:hover {
+  transform: perspective(500px) translateY(-2px) translateZ(6px);
 }
 
 main section[aria-label="Specialist Agents Workspace"] .grid > div {
